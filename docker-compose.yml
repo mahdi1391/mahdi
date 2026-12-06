@@ -4,8 +4,12 @@ services:
     container_name: 3xui
     restart: unless-stopped
     volumes:
-      - ./db/:/etc/x-ui/
-      - ./cert/:/root/cert/
+      - xui-db:/etc/x-ui/
+      - xui-cert:/root/cert/
     ports:
       - "2053:2053"
       - "57201:57201"
+
+volumes:
+  xui-db:
+  xui-cert:
